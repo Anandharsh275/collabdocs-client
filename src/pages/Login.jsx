@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { loginUser } from '../api/authApi';
-
+import {useNavigate} from 'react-router-dom'
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-
+    const navigate = useNavigate();
     const { login } = useAuth();
 
     const handleSubmit = async (e) => {
@@ -20,6 +20,7 @@ function Login() {
             });
             login(data);
             alert('Login successful!');
+            navigate("/dashboard");
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid email or password');
         }

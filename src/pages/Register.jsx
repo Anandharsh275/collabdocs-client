@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { registerUser } from '../api/authApi.js'
-
+import {Link,useNavigate } from 'react-router-dom'
 function Register() {
+    const navigate = useNavigate();
     const [displayName, setDisplayName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -15,6 +16,7 @@ function Register() {
                 displayName, email, password
             });
             setMessage('Registration successful! Please log in.');
+            navigate("/login");
         }
         catch (err) {
             setMessage(err.response?.data?.message || 'Registration failed');
@@ -56,7 +58,9 @@ function Register() {
                 </div>
                 <button type="submit">Register</button>
             </form>
-
+            <p>
+                Already have an account? <Link to="/login">Login</Link>
+            </p>
             {message && <p>{message}</p>}
             
         </div>
